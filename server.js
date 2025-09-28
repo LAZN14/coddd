@@ -60,7 +60,17 @@ app.get('/health', (req, res) => {
 
 // Главная страница
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
+  try {
+    res.sendFile(path.join(__dirname, 'index.html'));
+  } catch (error) {
+    console.error('Ошибка загрузки главной страницы:', error);
+    // Fallback response
+    res.status(200).json({ 
+      message: 'ЦОДД Смоленской области - Сервер работает!',
+      status: 'OK',
+      timestamp: new Date().toISOString()
+    });
+  }
 });
 
 // Обработка ошибок
