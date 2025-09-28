@@ -4,11 +4,17 @@ const path = require('path');
 // Создаем экземпляр Sequelize для SQLite
 const sequelize = new Sequelize({
   dialect: 'sqlite',
-  storage: path.join(__dirname, '../../database.sqlite'),
-  logging: false, // Отключаем логи SQL запросов в продакшене
+  storage: process.env.DATABASE_URL || path.join(__dirname, '../../database.sqlite'),
+  logging: process.env.NODE_ENV === 'development', // Логи только в разработке
   define: {
     timestamps: true, // Автоматически добавляем createdAt и updatedAt
     underscored: true, // Используем snake_case для полей
+  },
+  pool: {
+    max: 5,
+    min: 0,
+    acquire: 30000,
+    idle: 10000
   }
 });
 

@@ -85,7 +85,7 @@ async function startServer() {
     // Инициализируем пользователей
     await initUsers();
     
-    app.listen(PORT, () => {
+    app.listen(PORT, '0.0.0.0', () => {
       console.log(`🚀 Сервер запущен на порту ${PORT}`);
       console.log(`📱 Откройте http://localhost:${PORT} в браузере`);
       console.log(`🗄️ База данных: database.sqlite`);

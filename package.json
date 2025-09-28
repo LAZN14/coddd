@@ -6,7 +6,9 @@
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
-    "init-db": "node scripts/init-database.js"
+    "init-db": "node scripts/init-database.js",
+    "railway-init": "node scripts/railway-init.js",
+    "postinstall": "node scripts/railway-init.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
