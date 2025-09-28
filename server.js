@@ -7,7 +7,7 @@ const { initProjects } = require('./scripts/init-projects');
 const { initUsers } = require('./scripts/init-users');
 
 const app = express();
-const PORT = process.env.PORT || 8000;
+const PORT = process.env.PORT || 3000;
 
 // Middleware
 app.use(cors());
@@ -49,6 +49,15 @@ app.use('/api/fines-analytics', require('./backend/routes/finesAnalytics'));
 app.use('/api/evacuation-analytics', require('./backend/routes/evacuationAnalytics'));
 app.use('/api/evacuation-routes', require('./backend/routes/evacuationRoutes'));
 
+// Healthcheck endpoint для Railway
+app.get('/health', (req, res) => {
+  res.status(200).json({ 
+    status: 'OK', 
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime()
+  });
+});
+
 // Главная страница
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
@@ -88,6 +97,7 @@ async function startServer() {
       console.log(`🚀 Сервер запущен на порту ${PORT}`);
       console.log(`📱 Откройте http://localhost:${PORT} в браузере`);
       console.log(`🗄️ База данных: database.sqlite`);
+      console.log(`🌐 Railway URL: ${process.env.RAILWAY_PUBLIC_DOMAIN || 'Not set'}`);
     });
   } catch (error) {
     console.error('❌ Ошибка запуска сервера:', error);
