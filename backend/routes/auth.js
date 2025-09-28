@@ -69,7 +69,7 @@ router.post('/login', async (req, res) => {
 router.get('/verify', async (req, res) => {
   try {
     const authHeader = req.headers.authorization;
-    req.headers.authorization ? req.headers.authorization.replace('Bearer ', '') : null
+    const token = authHeader ? authHeader.replace('Bearer ', '') : null;
     
     if (!token) {
       return res.status(401).json({ error: 'Токен не предоставлен' });
@@ -86,7 +86,7 @@ router.get('/verify', async (req, res) => {
 router.get('/profile', async (req, res) => {
   try {
     const authHeader = req.headers.authorization;
-    req.headers.authorization ? req.headers.authorization.replace('Bearer ', '') : null
+    const token = authHeader ? authHeader.replace('Bearer ', '') : null;
     
     if (!token) {
       return res.status(401).json({ error: 'Токен не предоставлен' });

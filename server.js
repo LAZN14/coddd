@@ -7,7 +7,7 @@ const { initProjects } = require('./scripts/init-projects');
 const { initUsers } = require('./scripts/init-users');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 8000;
 
 // Middleware
 app.use(cors());
@@ -71,19 +71,18 @@ async function startServer() {
     // Подключаемся к базе данных
     await connectDatabase();
     
-    // Синхронизируем модели с базой данных
+    // ПРИНУДИТЕЛЬНО пересоздаем ВСЕ таблицы
+    console.log('🔄 ПРИНУДИТЕЛЬНОЕ пересоздание базы данных...');
     const { sequelize } = require('./backend/models');
-    await sequelize.sync();
-    console.log('✅ Модели синхронизированы с базой данных');
+    await sequelize.sync({ force: true });
+    console.log('✅ ВСЕ таблицы пересозданы с правильной схемой');
     
-    // Инициализируем контакты
+    // Инициализируем ВСЕ данные
+    console.log('🔄 Инициализация всех данных...');
     await initContacts();
-    
-    // Инициализируем проекты
     await initProjects();
-    
-    // Инициализируем пользователей
     await initUsers();
+    console.log('✅ Все данные инициализированы');
     
     app.listen(PORT, '0.0.0.0', () => {
       console.log(`🚀 Сервер запущен на порту ${PORT}`);
